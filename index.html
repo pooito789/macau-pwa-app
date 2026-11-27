@@ -140,7 +140,7 @@
         <div class="flex items-center space-x-1.5">
           <button id="btn-grid-toggle" class="bg-slate-800 dark:bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 shadow-md active:scale-95 transition">
             <span id="grid-icon">🧩</span>
-            <span id="grid-text">6格</span>
+            <span id="grid-text">6格模式</span>
           </button>
 
           <button id="btn-theme-toggle" class="bg-slate-800 dark:bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 shadow-md active:scale-95 transition">
@@ -614,20 +614,20 @@
       renderBubbles();
     }
 
-    // 格局切換（6格 -> 8格 -> 九宮格 循環）
+    // 格局切換（6格 -> 8格 -> 9格 循環）
     function applyGridMode() {
       const gridBtnIcon = document.getElementById('grid-icon');
       const gridBtnText = document.getElementById('grid-text');
 
       if (gridMode === '6') {
         gridBtnIcon.textContent = '🧩';
-        gridBtnText.textContent = '6格';
+        gridBtnText.textContent = '6格模式';
       } else if (gridMode === '8') {
         gridBtnIcon.textContent = '📱';
-        gridBtnText.textContent = '8格';
+        gridBtnText.textContent = '8格模式';
       } else {
         gridBtnIcon.textContent = '🔢';
-        gridBtnText.textContent = '九宮格';
+        gridBtnText.textContent = '9宮格模式';
       }
       localStorage.setItem(STORAGE_KEY_GRID, gridMode);
       renderBubbles();
