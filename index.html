@@ -136,23 +136,23 @@
           <div class="stamp-seal text-[7px] sm:text-[8px] absolute -top-1 -right-11 sm:-right-12">安生製造</div>
         </div>
         
-        <!-- 控制按鈕區：九宮格/8格/6格切換 & 深淺色主題切換 -->
+        <!-- 控制按鈕區：九宮格/8格/6格切換 & 光明會特效控制 -->
         <div class="flex items-center space-x-1.5">
           <button id="btn-grid-toggle" class="bg-slate-800 dark:bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 shadow-md active:scale-95 transition">
             <span id="grid-icon">🧩</span>
             <span id="grid-text">6格模式</span>
           </button>
 
-          <button id="btn-theme-toggle" class="bg-slate-800 dark:bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 shadow-md active:scale-95 transition">
-            <span id="theme-icon">🌙</span>
-            <span id="theme-text">深色</span>
+          <button id="btn-toggle-fx" class="bg-slate-800 dark:bg-slate-800 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 shadow-md active:scale-95 transition">
+            <span>⚡</span>
+            <span>光明會</span>
           </button>
         </div>
       </div>
 
       <p class="text-xs text-slate-400 dark:text-slate-400 mb-1">按住橫線拖拽排序｜按泡泡輸入最多 3 個金額</p>
 
-      <!-- 操作按鈕列（第一列）：重置 / 一鍵核銷 / 特效選單 -->
+      <!-- 操作按鈕列（第一列）：重置 / 一鍵核銷 -->
       <div class="flex flex-wrap justify-center gap-1.5 my-0.5">
         <button id="btn-undo" disabled class="inline-flex items-center space-x-1 bg-slate-800 disabled:opacity-40 text-amber-300 text-xs font-bold px-2.5 py-1.5 rounded-full border border-slate-700 shadow-sm transition active:scale-95 cursor-pointer disabled:cursor-not-allowed">
           <span>↩️ 㩒錯返上步</span>
@@ -164,10 +164,6 @@
 
         <button id="btn-clear-all-platforms" class="inline-flex items-center space-x-1 bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 text-xs font-bold px-2.5 py-1.5 rounded-full border border-rose-500/40 shadow-sm transition active:scale-95">
           <span>🧹 冚扮冷核銷曬</span>
-        </button>
-
-        <button id="btn-toggle-fx" class="inline-flex items-center space-x-1 bg-slate-700/60 hover:bg-slate-700/80 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-full border border-slate-600 shadow-sm transition active:scale-95">
-          <span>⚡ 光明會</span>
         </button>
       </div>
 
@@ -244,126 +240,43 @@
       </div>
 
       <!-- 快捷金額選擇按鈕 ($10, $20, $50, $100, $200) -->
-      <div class="space-y-3">
-        <div class="text-xs text-slate-300 font-medium">點擊金額直接加入：</div>
-        <div class="grid grid-cols-3 gap-2">
-          <button class="btn-amount-pick bg-emerald-950/80 hover:bg-emerald-900 border-emerald-500/60 text-emerald-300 font-black text-lg py-2.5 rounded-xl border transition active:scale-95 shadow-sm" data-val="10">$10</button>
-          <button class="btn-amount-pick bg-sky-950/80 hover:bg-sky-900 border-sky-500/60 text-sky-300 font-black text-lg py-2.5 rounded-xl border transition active:scale-95 shadow-sm" data-val="20">$20</button>
-          <button class="btn-amount-pick bg-purple-950/80 hover:bg-purple-900 border-purple-500/60 text-purple-300 font-black text-lg py-2.5 rounded-xl border transition active:scale-95 shadow-sm" data-val="50">$50</button>
-          <button class="btn-amount-pick bg-amber-950/80 hover:bg-amber-900 border-amber-500/60 text-amber-300 font-black text-lg py-2.5 rounded-xl border transition active:scale-95 shadow-sm" data-val="100">$100</button>
-          <button class="btn-amount-pick bg-rose-950/80 hover:bg-rose-900 border-rose-500/60 text-rose-300 font-black text-lg py-2.5 rounded-xl border transition active:scale-95 shadow-sm" data-val="200">$200</button>
-        </div>
-
-        <hr class="border-slate-800 my-3">
-
-        <!-- 底部選項：關閉與清理 -->
-        <div class="flex gap-2">
-          <button id="btn-close" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 px-3 rounded-xl border border-slate-700 text-xs transition active:scale-95 flex items-center justify-center">
-            關閉視窗
-          </button>
-          <button id="btn-clear-all" class="bg-slate-800 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 font-medium py-2.5 px-3 rounded-xl border border-slate-700 text-xs transition">
-            一併刪除 (清空)
-          </button>
-        </div>
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button class="btn-amount-pick bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 font-black py-2.5 rounded-xl text-sm transition active:scale-95" data-val="10">+$10</button>
+        <button class="btn-amount-pick bg-sky-950/80 hover:bg-sky-900 border border-sky-500/50 text-sky-300 font-black py-2.5 rounded-xl text-sm transition active:scale-95" data-val="20">+$20</button>
+        <button class="btn-amount-pick bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-purple-300 font-black py-2.5 rounded-xl text-sm transition active:scale-95" data-val="50">+$50</button>
+        <button class="btn-amount-pick bg-amber-950/80 hover:bg-amber-900 border border-amber-500/50 text-amber-300 font-black py-2.5 rounded-xl text-sm transition active:scale-95" data-val="100">+$100</button>
+        <button class="btn-amount-pick bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-300 font-black py-2.5 rounded-xl text-sm transition active:scale-95" data-val="200">+$200</button>
+        <button id="btn-clear-all" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs transition active:scale-95">清空</button>
       </div>
 
+      <button id="btn-close" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 rounded-xl text-sm transition active:scale-95">確定</button>
     </div>
   </div>
 
-  <!-- 彈出視窗 2：從固定 8 家銀行選取還原 -->
-  <div id="add-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs p-5 shadow-2xl modal-enter text-slate-100">
-      <h3 class="text-lg font-bold text-white mb-1">還原/顯示銀行泡泡</h3>
-      <p class="text-xs text-slate-400 mb-4">點擊下方已隱藏的機構將其加回主頁：</p>
-      
-      <div id="hidden-banks-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-        <!-- 動態列出目前被隱藏的銀行 -->
-      </div>
-
-      <div class="mt-5">
-        <button id="btn-cancel-add" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-2.5 rounded-xl text-xs">關閉</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 彈出視窗 3：分享、QR Code 與資料備份/匯入 -->
-  <div id="share-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter text-slate-100 relative">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-lg font-bold text-white">分享與資料管理</h3>
-        <button id="btn-close-share" class="text-slate-400 hover:text-white text-2xl font-light p-1 focus:outline-none">&times;</button>
-      </div>
-
-      <div class="my-4 space-y-4">
-        <!-- 手機分享選單 / 複製連結 -->
-        <div>
-          <label class="text-xs text-slate-400 mb-1.5 block">手機快速分享 APP</label>
-          <button id="btn-native-share" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition active:scale-95 shadow-lg shadow-sky-900/30">
-            <span>📲 呼叫手機分享面板 / 複製網址</span>
-          </button>
-        </div>
-
-        <!-- 顯示 QR Code 給朋友掃描 -->
-        <div class="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 text-center flex flex-col items-center justify-center">
-          <span class="text-xs text-slate-400 mb-2">掃描 QR Code 開啟網頁</span>
-          <div id="qrcode-container" class="bg-white p-2 rounded-xl shadow-md min-w-[128px] min-h-[128px] flex items-center justify-center"></div>
-        </div>
-
-        <!-- 資料備份與匯入 -->
-        <div class="pt-2 border-t border-slate-800 space-y-2">
-          <label class="text-xs text-slate-400 block">備份與跨裝置轉移紀錄</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-export-json" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-2 px-3 rounded-xl border border-slate-700 text-xs transition active:scale-95">
-              📥 導出數據備份
-            </button>
-            <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-3 rounded-xl border border-slate-700 text-xs text-center cursor-pointer transition active:scale-95">
-              📤 匯入備份檔
-              <input type="file" id="file-import-json" accept=".json" class="hidden">
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 彈出視窗 4：新增至主畫面 PWA 安裝指引 -->
-  <div id="install-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter text-slate-100 relative">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-lg font-bold text-white">新增至手機主畫面</h3>
-        <button id="btn-close-install" class="text-slate-400 hover:text-white text-2xl font-light p-1 focus:outline-none">&times;</button>
-      </div>
-      <div class="my-4 space-y-3 text-xs text-slate-300">
-        <p class="text-amber-400 font-semibold">📱 請根據您的手機系統進行新增：</p>
-
-        <div class="space-y-2 bg-slate-950/80 p-3 rounded-2xl border border-slate-800">
-          <div class="text-slate-200 font-bold border-b border-slate-800 pb-1"> Apple iOS (Safari)</div>
-          <p class="text-[11px] text-slate-400">1. 點擊 Safari 底部欄中間的<span class="text-amber-300 font-bold">「分享 ⎘」</span>按鈕。</p>
-          <p class="text-[11px] text-slate-400">2. 往下滑選單並點選<span class="text-amber-300 font-bold">「新增至主螢幕」</span>。</p>
-        </div>
-
-        <div class="space-y-2 bg-slate-950/80 p-3 rounded-2xl border border-slate-800">
-          <div class="text-slate-200 font-bold border-b border-slate-800 pb-1">🤖 Android (Chrome / Edge)</div>
-          <p class="text-[11px] text-slate-400">1. 點擊右上角的選單按鈕<span class="text-amber-300 font-bold">「⋮」</span>。</p>
-          <p class="text-[11px] text-slate-400">2. 點選<span class="text-amber-300 font-bold">「新增至主螢幕」</span>或<span class="text-amber-300 font-bold">「安裝應用程式」</span>。</p>
-        </div>
-
-        <button id="btn-trigger-pwa-prompt" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs transition active:scale-95 border border-slate-700 mt-2">
-          我知道了 (關閉)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 彈出視窗 5：關閉特效選單 (氛圍燈與 Logo 開關) -->
+  <!-- 彈出視窗 2：光明會特效與主題控制 -->
   <div id="fx-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs p-5 shadow-2xl modal-enter text-slate-100">
+    <div class="bg-slate-900 dark:bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter relative text-slate-100">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-        <h3 class="text-lg font-bold text-white">⚡ 特效與視覺控制</h3>
-        <button id="btn-close-fx" class="text-slate-400 hover:text-white text-2xl font-light p-1 focus:outline-none">&times;</button>
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">⚡</span>
+          <h2 class="text-lg font-bold text-white">光明會控制中心</h2>
+        </div>
+        <button id="btn-close-fx" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
       </div>
-      
+
       <div class="space-y-3">
+        <!-- 深淺色主題切換（移入光明會選單） -->
+        <button id="btn-theme-toggle" class="w-full bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-left p-3.5 rounded-2xl flex items-center justify-between transition active:scale-95">
+          <div class="flex items-center space-x-3">
+            <span id="theme-icon" class="text-xl">🌙</span>
+            <div>
+              <div class="font-bold text-sm text-slate-100">深淺色主題切換</div>
+              <div class="text-[11px] text-slate-400">切換夜間深色與日間淺色模式</div>
+            </div>
+          </div>
+          <span id="theme-text" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-700 text-amber-300">深色</span>
+        </button>
+
         <button id="btn-toggle-glow" class="w-full bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-left p-3.5 rounded-2xl flex items-center justify-between transition active:scale-95">
           <div class="flex items-center space-x-3">
             <span class="text-xl">💡</span>
@@ -402,6 +315,51 @@
       <div class="mt-5">
         <button id="btn-cancel-fx" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-2.5 rounded-xl text-xs">關閉</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 彈出視窗 3：還原隱藏機構 -->
+  <div id="add-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-slate-900 dark:bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter relative text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h2 class="text-lg font-bold text-white">還原隱藏機構</h2>
+        <button id="btn-cancel-add" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="hidden-banks-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- 彈出視窗 4：分享與備份 -->
+  <div id="share-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-slate-900 dark:bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter relative text-slate-100 text-center">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h2 class="text-lg font-bold text-white">分享與數據備份</h2>
+        <button id="btn-close-share" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="qrcode-container" class="bg-white p-3 rounded-2xl inline-block mb-4"></div>
+      <div class="space-y-2">
+        <button id="btn-native-share" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">🔗 分享連結</button>
+        <button id="btn-export-json" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs border border-slate-700 transition">📤 匯出備份 (JSON)</button>
+        <label class="block w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs border border-slate-700 cursor-pointer transition">
+          📥 匯入備份 (JSON)
+          <input id="file-import-json" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈出視窗 5：PWA 安裝指引 -->
+  <div id="install-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-slate-900 dark:bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xs sm:max-w-sm p-5 shadow-2xl modal-enter relative text-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h2 class="text-lg font-bold text-white">📲 安裝至手機桌面</h2>
+        <button id="btn-close-install" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <p><strong class="text-amber-400">iOS (Safari)：</strong>點擊底部「分享」按鈕，選擇「加入主畫面」。</p>
+        <p><strong class="text-emerald-400">Android (Chrome)：</strong>點擊右上角選單「⋮」，選擇「安裝應用程式」或「加到主畫面」。</p>
+      </div>
+      <button id="btn-trigger-pwa-prompt" class="mt-5 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">我知道了</button>
     </div>
   </div>
 
