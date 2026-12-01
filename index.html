@@ -581,8 +581,8 @@
         gridBtnIcon.textContent = '🧩';
         gridBtnText.textContent = '6格模式';
       } else if (gridMode === '8') {
-        gridBtnIcon.textContent = '📱';
-        gridBtnText.textContent = '8格模式';
+        gridBtnIcon.textContent = '☰';
+        gridBtnText.textContent = '橫排模式';
       } else {
         gridBtnIcon.textContent = '🔢';
         gridBtnText.textContent = '9宮格模式';
@@ -604,9 +604,9 @@
         // 九宮格模式：強制全域所有泡泡均勻拉長 0.2 倍 (h-44 sm:h-48)
         heightClass = 'h-44 sm:h-48 p-3 flex-1 min-h-[160px]';
       } else if (gridMode === '8') {
-        // 2 直行 8 格模式：高度適當拉長，完美充滿整個螢幕高度
-        container.className = "grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-md mx-auto";
-        heightClass = 'h-32 sm:h-36 p-3.5';
+        // 橫排模式：單欄寬幅橫向排列
+        container.className = "grid grid-cols-1 gap-2.5 w-full max-w-md mx-auto";
+        heightClass = 'h-24 sm:h-28 p-3.5';
       } else {
         // 6 格模式還原回原版的標準網格
         container.className = "grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-md mx-auto";
